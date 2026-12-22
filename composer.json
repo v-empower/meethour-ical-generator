@@ -19,9 +19,9 @@
     ],
 
     "require": {
-        "php": "^7.4|^8.0",
+        "php": "^8.1",
         "ext-mbstring": "*",
-        "nesbot/carbon": "^2.41",
+        "nesbot/carbon": "^3.16",
         "spatie/enum": "^3.0"
     },
     "require-dev" : {
