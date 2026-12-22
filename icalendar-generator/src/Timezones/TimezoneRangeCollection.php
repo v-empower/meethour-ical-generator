@@ -102,11 +102,15 @@ class TimezoneRangeCollection
             $date->format(DATE_ATOM)
         )->setTimezone('UTC');
 
+        // The first date of a timezone is both its minimum and maximum. (Carbon 3 no longer has maxValue()/minValue(),
+        // which this used to start from.)
         if (! array_key_exists($timezone, $this->ranges)) {
             $this->ranges[$timezone] = [
-                'min' => CarbonImmutable::maxValue(),
-                'max' => CarbonImmutable::minValue(),
+                'min' => $date,
+                'max' => $date,
             ];
+
+            return;
         }
 
         /** @var \Carbon\CarbonImmutable $minimum */
